@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Graveyard AI | 智能验尸报告</title>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="glitch-title" data-text="PROJECT GRAVEYARD AI">PROJECT GRAVEYARD AI</h1>
+            <p class="subtitle">
+                Powered by <span class="highlight">阿里云百炼 qwen-max-latest</span>
+            </p>
+        </header>
+
+        <div id="loading" class="loading-screen">
+            <div class="loading-text">正在生成 AI 验尸报告...</div>
+            <div class="loading-bar"></div>
+        </div>
+
+        <main id="content" style="display: none;">
+            <!-- AI 分析主区域 -->
+            <section class="ai-report">
+                <div class="report-header">
+                    <span class="badge">AI 生成</span>
+                    <span class="update-time">最后更新: <span id="updateTime">--</span></span>
+                </div>
+                <div class="report-content" id="aiContent"></div>
+            </section>
+
+            <!-- 统计卡片 -->
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <!-- 项目详情 -->
+            <section class="projects-section">
+                <h2 class="section-title">> 项目详细数据</h2>
+                <div class="project-list" id="projectList"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>数据由 qwen-max-latest 智能分析生成 | 部署于 Netlify</p>
+        </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

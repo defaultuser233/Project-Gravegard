@@ -1,0 +1,21 @@
+{
+  "name": "project-graveyard",
+  "version": "2.0.0",
+  "description": "Project Graveyard",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Hello world\" && exit 1",
+    "fetch": "node scripts/fetch-and-analyze.js",
+    "dev": "vite",
+    "build": "npm run fetch && vite build",
+    "preview": "vite preview",
+    "force-fetch": "rm -f src/data/analysis.json && rm -rf .cache && npm run fetch"
+  },
+  "keywords": [],
+  "author": "Kimi & Decem",
+  "license": "MIT",
+  "devDependencies": {
+    "dotenv": "^17.3.1",
+    "vite": "^7.3.1"
+  }
+}

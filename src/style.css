@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0f;
+    color: #e0e0e0;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.6;
+}
+
+.bg-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 0, 64, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 64, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 标题 */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.glitch-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ff0040;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.glitch-title::before, .glitch-title::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch-title::before {
+    left: 2px;
+    text-shadow: -2px 0 #00ffff;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-2 3s infinite linear alternate-reverse;
+}
+
+.glitch-title::after {
+    left: -2px;
+    text-shadow: -2px 0 #ff00ff;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch {
+    0% { clip: rect(10px, 9999px, 85px, 0); }
+    20% { clip: rect(63px, 9999px, 130px, 0); }
+    40% { clip: rect(25px, 9999px, 15px, 0); }
+    60% { clip: rect(88px, 9999px, 95px, 0); }
+    80% { clip: rect(45px, 9999px, 60px, 0); }
+    100% { clip: rect(15px, 9999px, 110px, 0); }
+}
+
+@keyframes glitch-2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    20% { clip: rect(20px, 9999px, 45px, 0); }
+    40% { clip: rect(90px, 9999px, 120px, 0); }
+    60% { clip: rect(35px, 9999px, 75px, 0); }
+    80% { clip: rect(70px, 9999px, 95px, 0); }
+    100% { clip: rect(10px, 9999px, 50px, 0); }
+}
+
+.subtitle {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.highlight {
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* 加载动画 */
+.loading-screen {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.loading-text {
+    color: #ffaa00;
+    margin-bottom: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 2px;
+    background: rgba(255, 170, 0, 0.2);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.loading-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #ffaa00;
+    animation: loading 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes loading {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* AI 报告区域 */
+.ai-report {
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.05) 0%, rgba(255, 0, 64, 0.05) 100%);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-report::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #00ffff, #ff0040);
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+}
+
+.badge {
+    background: rgba(0, 255, 255, 0.2);
+    color: #00ffff;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.update-time {
+    color: #666;
+}
+
+.report-content {
+    color: #e0e0e0;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.report-content strong {
+    color: #ff0040;
+}
+
+.report-content em {
+    color: #ffaa00;
+    font-style: normal;
+}
+
+/* 统计 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: rgba(255, 0, 64, 0.05);
+    border: 1px solid rgba(255, 0, 64, 0.3);
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 0, 64, 0.2);
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ff0040;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* 项目列表 */
+.section-title {
+    font-size: 1.3rem;
+    color: #00ffff;
+    border-left: 4px solid #00ffff;
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-item {
+    background: rgba(0, 255, 255, 0.03);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.project-item:hover {
+    border-color: rgba(0, 255, 255, 0.5);
+    background: rgba(0, 255, 255, 0.06);
+}
+
+.project-item.abandoned {
+    border-color: rgba(255, 0, 64, 0.3);
+    background: rgba(255, 0, 64, 0.03);
+}
+
+.project-item.abandoned:hover {
+    border-color: rgba(255, 0, 64, 0.5);
+    background: rgba(255, 0, 64, 0.06);
+}
+
+.project-info h3 {
+    color: #fff;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.project-meta {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 3px;
+}
+
+.project-stats {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    border: 1px solid;
+    text-transform: uppercase;
+}
+
+.status-active { color: #00ffff; border-color: #00ffff; }
+.status-stalled { color: #ffaa00; border-color: #ffaa00; }
+.status-abandoned { color: #ff0040; border-color: #ff0040; }
+
+/* 页脚 */
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #333;
+    color: #444;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .glitch-title {
+        font-size: 1.8rem;
+    }
+}

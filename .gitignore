@@ -1,0 +1,21 @@
+# 备份文件
+*.old
+*.bak
+
+# 环境变量
+.env
+
+# KDE 配置
+.directory
+
+# npm run fetch 缓存
+.cache/
+
+# LLM 回应
+src/data/analysis.json
+
+# 构建目录
+dist/
+
+# 模块
+node_modules/
